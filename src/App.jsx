@@ -24,6 +24,7 @@ function Cadastro() {
   const [erroLista, setErroLista] = useState('');
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
+  const [erroAcao, setErroAcao] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -112,6 +113,53 @@ function Cadastro() {
     }
   }
 
+  function excluir(id) {
+    fetch(API_CADASTROS + '/' + id, { method: 'DELETE' })
+      .then((resposta) => {
+        if (!resposta.ok) {
+          throw new Error('A API não conseguiu excluir o cadastro.');
+        }
+        setLista((cadastros) => cadastros.filter((item) => item.id !== id));
+        setErroAcao('');
+      })
+      .catch((error) =>
+        setErroAcao(
+          error instanceof TypeError
+            ? 'A API não respondeu. O json-server está ligado?'
+            : error.message
+        )
+      );
+  }
+
+  function marcar(cadastro) {
+    const alterado = { ...cadastro, assistido: !cadastro.assistido };
+
+    fetch(API_CADASTROS + '/' + cadastro.id, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(alterado),
+    })
+      .then((resposta) => {
+        if (!resposta.ok) {
+          throw new Error('A API não conseguiu alterar o cadastro.');
+        }
+        return resposta.json();
+      })
+      .then((salvo) => {
+        setLista((cadastros) =>
+          cadastros.map((item) => (item.id === salvo.id ? salvo : item))
+        );
+        setErroAcao('');
+      })
+      .catch((error) =>
+        setErroAcao(
+          error instanceof TypeError
+            ? 'A API não respondeu. O json-server está ligado?'
+            : error.message
+        )
+      );
+  }
+
   return (
     <div>
       <h2>Cadastro</h2>
@@ -155,6 +203,7 @@ function Cadastro() {
       </form>
 
       <h3>Lista de cadastros</h3>
+      {erroAcao && <p className="erro" role="alert">{erroAcao}</p>}
       {erroLista ? (
         <p className="erro" role="alert">{erroLista}</p>
       ) : carregando ? (
@@ -166,7 +215,13 @@ function Cadastro() {
           {lista.map((item) => (
             <li key={item.id}>
               {item.titulo} - {item.ano} - {item.tipo} -{' '}
-              {item.assistido ? 'Assistido' : 'Não assistido'}
+              {item.assistido ? 'Assistido' : 'Não assistido'}{' '}
+              <button type="button" onClick={() => marcar(item)}>
+                {item.assistido ? 'Desmarcar' : 'Já assisti'}
+              </button>{' '}
+              <button type="button" onClick={() => excluir(item.id)}>
+                Excluir
+              </button>
             </li>
           ))}
         </ul>

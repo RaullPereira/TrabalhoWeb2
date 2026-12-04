@@ -1,6 +1,6 @@
 # Trabalho
 
-Projeto de Programação Web II, Etapa 1.
+Projeto de Programação Web II, Etapas 1 a 3.
 
 Tema: cadastro de filmes e séries.
 
@@ -30,6 +30,7 @@ O `json-server` disponibiliza os cadastros em `http://localhost:3000/cadastros` 
 - Cadastro com título, ano, tipo e checkbox de assistido.
 - Validação dos campos obrigatórios e do ano (maior que zero).
 - Cadastros carregados da API e lista atualizada após salvar.
+- Etapa 3: botão **Excluir** em cada item (DELETE na API) e botão **Já assisti / Desmarcar** que troca o campo `assistido` enviando o item inteiro (PUT). Com o json-server desligado, as duas ações mostram mensagem de erro.
 
 Os cadastros são persistidos no arquivo `db.json` pelo `json-server`, então continuam disponíveis ao trocar de página ou recarregar a aplicação.
 
