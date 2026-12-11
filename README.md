@@ -1,10 +1,25 @@
-# Trabalho
+# Cadastro de Filmes e Séries
 
-Projeto de Programação Web II, Etapas 1 a 3.
+Projeto de Programação Web II (Etapas 1 a 4).
 
-Tema: cadastro de filmes e séries.
+## O que o app faz
 
-## Como executar
+Aplicação React para cadastrar filmes e séries. Permite:
+
+- Listar os títulos cadastrados, carregados da API (`json-server`).
+- Cadastrar um novo título com nome, ano, tipo (Filme ou Série) e se já foi assistido, com validação dos campos obrigatórios e do ano (maior que zero).
+- Marcar ou desmarcar um título como assistido (**Já assisti / Desmarcar**).
+- Excluir um título da lista.
+- Ser instalado como aplicativo (PWA) pela barra de endereço do navegador.
+
+Toda a comunicação com a API fica no serviço `src/services/cadastrosService.js` (`listar`, `criar`, `atualizar` e `excluir`). O serviço é passado para a página de cadastro pela prop `servico` em `src/routes/Rotas.jsx`.
+
+## Integrantes
+
+- Leina
+- Raul
+
+## Como rodar
 
 Instale as dependências uma vez:
 
@@ -15,23 +30,37 @@ npm install
 Em terminais separados, na pasta do projeto, inicie a API e a aplicação:
 
 ```bash
-npm run api
+npx json-server db.json
 ```
 
 ```bash
 npm run dev
 ```
 
-O `json-server` disponibiliza os cadastros em `http://localhost:3000/cadastros` e grava os novos itens em `db.json`. Mantenha os dois processos rodando enquanto usa a aplicação.
+A API fica em `http://localhost:3000/cadastros` e grava os dados em `db.json`. Mantenha os dois processos rodando enquanto usa a aplicação. (O atalho `npm run api` faz o mesmo que o primeiro comando.)
 
-## O que foi feito
+## Como instalar (PWA)
 
-- Páginas Início, Cadastro e Sobre, além da página não encontrada.
-- Cadastro com título, ano, tipo e checkbox de assistido.
-- Validação dos campos obrigatórios e do ano (maior que zero).
-- Cadastros carregados da API e lista atualizada após salvar.
-- Etapa 3: botão **Excluir** em cada item (DELETE na API) e botão **Já assisti / Desmarcar** que troca o campo `assistido` enviando o item inteiro (PUT). Com o json-server desligado, as duas ações mostram mensagem de erro.
+```bash
+npm run build
+npm run preview
+```
 
-Os cadastros são persistidos no arquivo `db.json` pelo `json-server`, então continuam disponíveis ao trocar de página ou recarregar a aplicação.
+Abra a URL mostrada no terminal (por padrão `http://localhost:4173`) e clique no ícone de instalar na barra de endereço do navegador. O `npm run build` gera o service worker em `dist/sw.js`.
 
-Para mostrar a página não encontrada, abra `/pagina-que-nao-existe`.
+Para o app listar os cadastros, a API (`npx json-server db.json`) também precisa estar rodando.
+
+## Estrutura
+
+```
+src/
+  App.jsx                    cabeçalho e menu
+  main.jsx
+  routes/Rotas.jsx           rotas e injeção do serviço
+  services/cadastrosService.js
+  pages/Inicio.jsx
+  pages/Cadastro.jsx
+  pages/Sobre.jsx
+  pages/PaginaNaoEncontrada.jsx
+public/icone.svg             ícone do app
+```
